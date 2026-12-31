@@ -21,6 +21,7 @@ public class LCMixinLoader implements ILateMixinLoader {
             .put(Mods.Names.LOGISTICS_PIPES, true)
             .put(Mods.Names.BUILDCRAFT_SILICON, Mods.BuildCraftSilicon.isModLoaded())
             .put(Mods.Names.ADDITIONAL_PIPES, Mods.AdditionalPipes.isModLoaded())
+            .put(Mods.Names.BETTER_QUESTING, Mods.BetterQuesting.isModLoaded())
             .build();
 
     @SuppressWarnings("SimplifyStreamApiCallChains")

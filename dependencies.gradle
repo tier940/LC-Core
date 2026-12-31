@@ -88,4 +88,10 @@ dependencies {
     if (project.debug_all.toBoolean() || project.debug_ap.toBoolean()) {
         runtimeOnly "curse.maven:additional-pipes-for-buildcraft-302569:2615327"
     }
+
+    // Debug Better Questing Unofficial: 4.3.2
+    compileOnly rfg.deobf("curse.maven:better-questing-unofficial-629629:8097689")
+    if (project.debug_all.toBoolean() || project.debug_bq.toBoolean()) {
+        runtimeOnly "curse.maven:better-questing-unofficial-629629:8097689"
+    }
 }
