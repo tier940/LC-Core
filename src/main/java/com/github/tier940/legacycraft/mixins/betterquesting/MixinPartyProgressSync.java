@@ -20,8 +20,8 @@ import betterquesting.questing.QuestDatabase;
 import betterquesting.questing.party.PartyManager;
 
 /**
- * Party members who are offline when a quest completes never get the quest-level completion, only the task progress.
- * Merge the completions of the other members into the player before the full sync (login, /bq_user refresh).
+ * Reconciles party quest progress before a full sync is sent to a player (login, /bq_user refresh), for progress that
+ * already differs, e.g. from older saves or players who joined the party later.
  */
 @Mixin(value = NetBulkSync.class, remap = false)
 public class MixinPartyProgressSync {
