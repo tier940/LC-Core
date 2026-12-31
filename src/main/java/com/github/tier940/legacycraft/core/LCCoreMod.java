@@ -13,10 +13,9 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
  */
 @IFMLLoadingPlugin.MCVersion("1.12.2")
 @IFMLLoadingPlugin.Name("LCCoreMod")
-// FML sorts coremods ascending by sortIndex (default 0). 1001 guarantees our transformers
-// load after all Forge-internal plugins (FMLForgePlugin, FMLCorePlugin) but still during
-// the LaunchWrapper phase, before any mod class is first touched.
-@IFMLLoadingPlugin.SortingIndex(1001)
+// FML sorts coremods ascending by sortIndex (default 0). Load before PEEX so classes
+// touched by its transformer still pass through the LCCore transformer chain first.
+@IFMLLoadingPlugin.SortingIndex(100)
 public class LCCoreMod implements IFMLLoadingPlugin {
 
     // Shared package prefix for all transformer classes; avoids repeating and mis-spelling

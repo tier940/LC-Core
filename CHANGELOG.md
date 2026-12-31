@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * * *
 
+## [1.3.4]
+
+### Fixed
+
+- **Better Questing: party quest progress out of sync after offline play**
+    - Quests completed by party members while a player was offline are now marked complete for that player before the login sync. This also applies to `/bq_user refresh`.
+
+* * *
+
 ## [1.3.3]
 
 ### Fixed

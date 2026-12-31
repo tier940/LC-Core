@@ -11,14 +11,14 @@ import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
 /**
- * Rewrites {@code getReceiverToPower} calls in {@code TileEntityAkutoEngineBase} from the pre-BCR-8
- * 2-arg signature to the 1-arg signature, dropping the removed {@code TileEntity} parameter.
+ * Adapts AkutoEngine's pre-BCR-8 getReceiverToPower call sites to the
+ * one-argument method in BuildCraft Remastered 8.
  */
 public class TileEntityTransformer implements IClassTransformer {
 
     private static final Logger LOGGER = LogManager.getLogger("LCCore/TileEntityTransformer");
 
-    private static final String TARGET_CLASS = "akuto2.akutoengine.tiles.engines.TileEntityAkutoEngineBase";
+    private static final String TARGET_CLASS = "akuto2/akutoengine/tiles/engines/TileEntityAkutoEngineBase";
     private static final String ENGINE_BASE = "buildcraft/lib/engine/TileEngineBase_BC8";
     private static final String METHOD = "getReceiverToPower";
     private static final String OLD_DESC = "(Lnet/minecraft/tileentity/TileEntity;" +
@@ -27,38 +27,64 @@ public class TileEntityTransformer implements IClassTransformer {
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
-        if (!TARGET_CLASS.equals(transformedName) || bytes == null) return bytes;
+        if (transformedName == null || bytes == null || !TARGET_CLASS.equals(transformedName.replace('.', '/'))) {
+            return bytes;
+        }
 
-        ClassReader reader = new ClassReader(bytes);
-        ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_MAXS);
-        ClassVisitor cv = new ClassVisitor(Opcodes.ASM5, writer) {
+        try {
+            ClassReader reader = new ClassReader(bytes);
+            ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_MAXS);
+            int[] patched = { 0 };
 
-            @Override
-            public MethodVisitor visitMethod(
-                                             int access, String mName, String desc,
-                                             String signature, String[] exceptions) {
-                MethodVisitor mv = super.visitMethod(access, mName, desc, signature, exceptions);
-                return new MethodVisitor(Opcodes.ASM5, mv) {
+            ClassVisitor visitor = new ClassVisitor(Opcodes.ASM5, writer) {
 
-                    @Override
-                    public void visitMethodInsn(
-                                                int opcode, String owner, String iName,
-                                                String iDesc, boolean itf) {
-                        if (opcode == Opcodes.INVOKEVIRTUAL && METHOD.equals(iName) && OLD_DESC.equals(iDesc)) {
-                            // [..., this, TileEntity, EnumFacing] → SWAP+POP discards the TileEntity
-                            super.visitInsn(Opcodes.SWAP);
-                            super.visitInsn(Opcodes.POP);
-                            // getReceiverToPower is declared on TileEngineBase_BC8, not the subclass
-                            super.visitMethodInsn(opcode, ENGINE_BASE, iName, NEW_DESC, itf);
-                            LOGGER.info("Patched getReceiverToPower call in {} (dropped TileEntity arg)", mName);
-                        } else {
-                            super.visitMethodInsn(opcode, owner, iName, iDesc, itf);
+                @Override
+                public MethodVisitor visitMethod(int access, String methodName, String descriptor,
+                                                 String signature, String[] exceptions) {
+                    MethodVisitor methodVisitor = super.visitMethod(
+                            access, methodName, descriptor, signature, exceptions);
+
+                    return new MethodVisitor(Opcodes.ASM5, methodVisitor) {
+
+                        @Override
+                        public void visitMethodInsn(int opcode, String owner, String invokedName,
+                                                    String invokedDescriptor, boolean isInterface) {
+                            if (opcode == Opcodes.INVOKEVIRTUAL && METHOD.equals(invokedName) &&
+                                    OLD_DESC.equals(invokedDescriptor)) {
+                                // [..., receiver, TileEntity, EnumFacing]
+                                // -> [..., receiver, EnumFacing]
+                                super.visitInsn(Opcodes.SWAP);
+                                super.visitInsn(Opcodes.POP);
+                                super.visitMethodInsn(
+                                        opcode, ENGINE_BASE, invokedName, NEW_DESC, false);
+                                patched[0]++;
+                                LOGGER.info("TileEntityTransformer: patched {}{}", methodName, descriptor);
+                            } else {
+                                super.visitMethodInsn(
+                                        opcode, owner, invokedName, invokedDescriptor, isInterface);
+                            }
                         }
-                    }
-                };
+                    };
+                }
+            };
+
+            // Keep the original frames. The replacement has the same net stack effect
+            // at every control-flow boundary, so only max stack values need recomputing.
+            reader.accept(visitor, 0);
+
+            if (patched[0] != 3) {
+                LOGGER.error("TileEntityTransformer: expected 3 call sites in {}, found {}; leaving class unchanged",
+                        transformedName, patched[0]);
+                return bytes;
             }
-        };
-        reader.accept(cv, 0);
-        return writer.toByteArray();
+
+            byte[] transformed = writer.toByteArray();
+            LOGGER.info("TileEntityTransformer: patched {} call sites in {} ({} -> {} bytes)",
+                    patched[0], transformedName, bytes.length, transformed.length);
+            return transformed;
+        } catch (RuntimeException exception) {
+            LOGGER.error("TileEntityTransformer: failed to patch {}", transformedName, exception);
+            return bytes;
+        }
     }
 }
