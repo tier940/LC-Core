@@ -20,6 +20,8 @@
   ],
   "client": [
     "MixinStackSizeDisplay",
+    "MixinRequestTableStackSize",
+    "MixinRequestMonitorStackSize",
     "MixinStackSizeTooltip"
   ],
   "server": []
