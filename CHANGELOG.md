@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * * *
 
+## [Unreleased]
+
+### Changed
+
+- **Logistics Pipes: item counts are drawn like AE2**
+    - Smaller (0.85x) font in the bottom-right corner, shortened from 1,000 upwards (`1K`, `.1M`, `25M`).
+    - The exact count now shows on hover without holding Ctrl.
+
+* * *
+
 ## [1.3.3]
 
 ### Fixed
