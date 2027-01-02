@@ -18,6 +18,11 @@
     "MixinSpeedUpgradeBuff",
     "MixinTransitPersistence"
   ],
-  "client": [],
+  "client": [
+    "MixinStackSizeDisplay",
+    "MixinRequestTableStackSize",
+    "MixinRequestMonitorStackSize",
+    "MixinStackSizeTooltip"
+  ],
   "server": []
 }
