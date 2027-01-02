@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * * *
 
+## [1.4.1]
+
+### Added
+
+- **ProjectEX: option to disable the Final Star EMC**
+    - Set `disableEmcFinalStar` to `true` in `config/legacycraft/projectex.cfg` to remove the EMC of `projectex:final_star`, so the Tome of Knowledge no longer unlocks it. Off by default.
+    - `removeLearnedKnowledgeFinalStar` (off by default) also removes it from online players who have already learned it.
+
+* * *
+
 ## [1.4.0]
 
 ### Changed

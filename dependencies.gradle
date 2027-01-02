@@ -69,6 +69,8 @@ dependencies {
     } // OpenComputers 1.8.9a
 
 
+    compileOnly rfg.deobf("curse.maven:projecte-226410:2702991") // ProjectE PE1.4.1
+
     // Debug BC remastered: 8.0.11
     compileOnly rfg.deobf("curse.maven:bc-remastered-892913:7807853")
     if (project.debug_all.toBoolean() || project.debug_bc.toBoolean()) {
