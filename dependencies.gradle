@@ -43,6 +43,10 @@ dependencies {
     implementation ("codechicken:codechickenlib:3.2.3.358") {
         transitive = false
     } // CCL 3.2.3.358
+    // Only needed to compile against LP's GUI base class, which implements a NEI interface
+    compileOnly ("codechicken:NotEnoughItems:1.12.2-2.4.3.245:universal") {
+        transitive = false
+    }
     compileOnly ("curse.maven:mcmultipart-239431:2615930") {
         transitive = false
     } // MCMultiPart 2.5.3

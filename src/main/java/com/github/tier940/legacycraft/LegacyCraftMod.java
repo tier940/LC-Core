@@ -28,6 +28,7 @@ import com.github.tier940.legacycraft.modules.Modules;
      dependencies = "required-after:" + Mods.Names.MIXINBOOTER + "@[12.8,);" +
              "required-after:" + Mods.Names.LOGISTICS_PIPES + ";" +
              "after:" + Mods.Names.BUILDCRAFT + "@[8.0,);" +
+             "after:" + Mods.Names.BUILDCRAFT_SILICON + ";" +
              "after:" + Mods.Names.AKUTO_LIB + ";" +
              "after:" + Mods.Names.AKUTO_ENGINE + ";" +
              "after:" + Mods.Names.ADDITIONAL_PIPES + ";")

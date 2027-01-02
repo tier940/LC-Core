@@ -1,1 +1,4 @@
 item.pipe.ap.pipe_power_teleport.name=Power Teleport Pipe
+
+tile.logisticspipes.assembly_table.name=Logistics Assembly Table
+tile.logisticspipes.assembly_table_fuzzy.name=Logistics Fuzzy Assembly Table
