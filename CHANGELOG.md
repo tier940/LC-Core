@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Smaller (0.85x) font in the bottom-right corner, shortened from 1,000 upwards (`1K`, `.1M`, `25M`).
     - The exact count now shows on hover without holding Ctrl.
 
+- **MixinBooter 12.8 or later is now required**
+
 * * *
 
 ## [1.3.3]

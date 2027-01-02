@@ -8,7 +8,7 @@
 
 | Mod | Required |
 |-----|----------|
-| [MixinBooter](https://www.curseforge.com/minecraft/mc-mods/mixin-booter) (10.6+) | Yes |
+| [MixinBooter](https://www.curseforge.com/minecraft/mc-mods/mixin-booter) (12.8+) | Yes |
 | [Logistics Pipes](https://www.curseforge.com/minecraft/mc-mods/logistics-pipes) | Yes |
 | [BuildCraft Remastered](https://www.curseforge.com/minecraft/mc-mods/bc-remastered) (8.0+) | No |
 | [AkutoLib](https://www.curseforge.com/minecraft/mc-mods/akutolib) | No |
