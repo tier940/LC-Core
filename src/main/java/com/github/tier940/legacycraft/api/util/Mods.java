@@ -63,6 +63,8 @@ public enum Mods {
     NuclearCraft(Names.NUCLEAR_CRAFT, versionExcludes("2o")),
     NuclearCraftOverhauled(Names.NUCLEAR_CRAFT, versionContains("2o")),
     OpenComputers(Names.OPEN_COMPUTERS),
+    ProjectE(Names.PROJECTE),
+    ProjectEX(Names.PROJECTEX),
     ProjectRedCore(Names.PROJECT_RED_CORE),
     ProjectRedIllumination(Names.PROJECT_RED_ILLUMINATION),
     Railcraft(Names.RAILCRAFT),
@@ -141,6 +143,8 @@ public enum Mods {
         public static final String NOTHIRIUM = "nothirium";
         public static final String NUCLEAR_CRAFT = "nuclearcraft";
         public static final String OPEN_COMPUTERS = "opencomputers";
+        public static final String PROJECTE = "projecte";
+        public static final String PROJECTEX = "projectex";
         public static final String PROJECT_RED_CORE = "projred-core";
         public static final String PROJECT_RED_ILLUMINATION = "projectred-illumination";
         public static final String RAILCRAFT = "railcraft";
