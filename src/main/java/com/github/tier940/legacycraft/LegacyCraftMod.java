@@ -25,7 +25,7 @@ import com.github.tier940.legacycraft.modules.Modules;
      name = Tags.MODNAME,
      version = Tags.VERSION,
      updateJSON = "https://forge.curseupdate.com/1582641/legacycraft",
-     dependencies = "required-after:" + Mods.Names.MIXINBOOTER + "@[12.7,);" +
+     dependencies = "required-after:" + Mods.Names.MIXINBOOTER + "@[12.8,);" +
              "required-after:" + Mods.Names.LOGISTICS_PIPES + ";" +
              "after:" + Mods.Names.BUILDCRAFT + "@[8.0,);" +
              "after:" + Mods.Names.AKUTO_LIB + ";" +
