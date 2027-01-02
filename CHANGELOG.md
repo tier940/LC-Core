@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * * *
 
+## [Unreleased]
+
+### Added
+
+- **Logistics Pipes: assembly tables for BuildCraft assembly recipes** (only with BuildCraft Silicon)
+    - `logisticspipes:assembly_table` and `logisticspipes:assembly_table_fuzzy`. Put materials in, pick one of the craftable recipes, and crafting pipes use the table like an LP crafting table.
+    - Powered by Forge Energy (recipe MJ x BuildCraft `rfPerMj`), also when LP power is disabled.
+
+* * *
+
 ## [1.4.1]
 
 ### Added

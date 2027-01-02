@@ -1,1 +1,4 @@
 item.pipe.ap.pipe_power_teleport.name=テレポートパイプ(エネルギー)
+
+tile.logisticspipes.assembly_table.name=ロジスティクス組立作業台
+tile.logisticspipes.assembly_table_fuzzy.name=ロジスティクスファジー組立作業台
